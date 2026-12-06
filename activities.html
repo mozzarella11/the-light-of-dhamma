@@ -1,0 +1,1133 @@
+
+<!DOCTYPE html>
+<html lang="my">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Library & Activities | The Light of Dhamma</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        :root {
+            --cream: #faf7ef;
+            --green: #263f30;
+            --dark-green: #172d22;
+            --gold: #c5a15b;
+            --brown: #76634a;
+            --light-green: #edf0e8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--cream);
+            color: var(--green);
+            font-family: 'Noto Sans Myanmar', 'DM Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Noto Sans Myanmar', serif;
+            font-weight: 700;
+        }
+
+        p {
+            line-height: 1.9;
+            color: var(--brown);
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: var(--dark-green);
+            padding: 16px 6%;
+        }
+
+        .navbar-brand {
+            color: #f8f2e5 !important;
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .navbar-nav .nav-link {
+            color: #e9e3d5 !important;
+            font-size: 13px;
+            margin-left: 18px;
+            transition: 0.3s;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: var(--gold) !important;
+        }
+
+        .navbar-toggler {
+            border-color: var(--gold);
+        }
+
+        .navbar-toggler-icon {
+            filter: invert(1);
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 470px;
+            padding: 100px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f5f0e3, #e8ecdf);
+        }
+
+        .hero-content {
+            max-width: 750px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .eyebrow {
+            color: #a1844b;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            color: var(--dark-green);
+            margin-bottom: 22px;
+            line-height: 1.5;
+        }
+
+        .hero p {
+            font-size: 15px;
+            max-width: 620px;
+            margin: auto;
+        }
+
+        .hero-sticker {
+            position: absolute;
+            width: 105px;
+            opacity: 0.85;
+            z-index: 1;
+        }
+
+        .hero-sticker.left {
+            left: 8%;
+            bottom: 35px;
+        }
+
+        .hero-sticker.right {
+            right: 8%;
+            top: 35px;
+        }
+
+        /* GENERAL SECTIONS */
+
+        section {
+            padding: 90px 7%;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 50px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(25px, 4vw, 36px);
+            color: var(--dark-green);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .section-heading p {
+            font-size: 14px;
+        }
+
+        .section-label {
+            color: #a1844b;
+            letter-spacing: 2px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        /* LIBRARY */
+
+        .library {
+            position: relative;
+        }
+
+        .library-sticker {
+            position: absolute;
+            width: 85px;
+            right: 5%;
+            top: 45px;
+            opacity: 0.8;
+        }
+
+        .book-card {
+            height: 100%;
+            background: #fffdf8;
+            border: 1px solid #e8e1d3;
+            border-radius: 18px;
+            padding: 20px;
+            text-align: center;
+            transition: 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .book-card:hover {
+            transform: translateY(-9px);
+            box-shadow: 0 15px 30px rgba(38, 63, 48, 0.12);
+            border-color: var(--gold);
+        }
+
+        .book-cover {
+            height: 230px;
+            width: 100%;
+            border-radius: 12px;
+            background: linear-gradient(145deg, #e7e4d4, #d4ddcf);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            border: 5px solid #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .book-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .book-card h5 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .book-card p {
+            font-size: 12px;
+            margin-bottom: 18px;
+        }
+
+        .book-button {
+            display: inline-block;
+            text-decoration: none;
+            background: var(--green);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 30px;
+            font-size: 12px;
+            transition: 0.3s;
+        }
+
+        .book-button:hover {
+            background: var(--gold);
+            color: var(--dark-green);
+            transform: translateY(-2px);
+        }
+
+        .library-note {
+            text-align: center;
+            font-size: 12px;
+            margin-top: 35px;
+        }
+
+        /* ACTIVITIES */
+
+        .activities {
+            background: #f0eee4;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .activity-sticker {
+            position: absolute;
+            width: 90px;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        .activity-sticker.one {
+            top: 30px;
+            left: 3%;
+        }
+
+        .activity-sticker.two {
+            bottom: 25px;
+            right: 4%;
+        }
+
+        .activity-card {
+            background: #fffdf8;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 100%;
+            border: 1px solid #e6dfd0;
+            transition: 0.35s ease;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(38, 63, 48, 0.12);
+        }
+
+        .activity-image {
+            height: 210px;
+            overflow: hidden;
+        }
+
+        .activity-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .activity-card:hover .activity-image img {
+            transform: scale(1.06);
+        }
+
+        .activity-info {
+            padding: 23px;
+        }
+
+        .activity-number {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .activity-info h4 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .activity-info p {
+            font-size: 13px;
+            margin-bottom: 0;
+        }
+
+        /* ENCOURAGEMENT */
+
+        .encouragement {
+            background: var(--dark-green);
+            padding: 85px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .encouragement h2 {
+            color: #f8f2e5;
+            font-size: clamp(25px, 4vw, 35px);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .encouragement p {
+            color: #d7d5c8;
+            max-width: 680px;
+            margin: auto;
+            font-size: 14px;
+        }
+
+        .encouragement-sticker {
+            width: 75px;
+            margin-top: 25px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #102219;
+            padding: 55px 7% 20px;
+            color: #eee8dc;
+        }
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            margin-bottom: 18px;
+            color: #f8f2e5;
+        }
+
+        footer p {
+            color: #c5c1b5;
+            font-size: 13px;
+        }
+
+        footer h6 {
+            color: var(--gold);
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        footer a {
+            display: block;
+            color: #d8d2c5;
+            text-decoration: none;
+            font-size: 13px;
+            margin-bottom: 12px;
+            transition: 0.3s;
+        }
+
+        footer a:hover {
+            color: var(--gold);
+            padding-left: 4px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.15);
+            margin-top: 35px;
+            padding-top: 20px;
+            text-align: center;
+            color: #aaa99e;
+            font-size: 11px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 768px) {
+
+            section {
+                padding: 65px 6%;
+            }
+
+            .hero {
+                min-height: 400px;
+                padding: 80px 20px;
+            }
+
+            .hero-sticker {
+                width: 65px;
+            }
+
+            .library-sticker {
+                width: 55px;
+                top: 15px;
+            }
+
+            .activity-sticker {
+                width: 55px;
+            }
+
+            .book-cover {
+                height: 190px;
+            }
+
+            .activity-image {
+                height: 190px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+
+        <div class="container-fluid">
+
+            <a class="navbar-brand" href="index.html">
+                THE LIGHT OF DHAMMA
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Dhamma Schools</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="activities.html">Education & Activities</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="involved.html">Get Involved</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- HERO -->
+
+    <header class="hero">
+
+        <img class="hero-sticker left"
+            src="https://dl6.glitter-graphics.net/pub/2431/2431486ouw57e0825.gif"
+            alt="Sparkling stars decoration">
+
+        <img class="hero-sticker right"
+            src="https://dl6.glitter-graphics.net/pub/1207/1207906t5ef8adzuh.gif"
+            alt="Flower decoration">
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                ဓမ္မပညာရေး စာကြည့်တိုက်
+            </div>
+
+            <h1>
+                ဖတ်ရှုလေ့လာရင်း<br>
+                ပျော်ရွှင်စွာ သင်ယူကြမယ်။
+            </h1>
+
+            <p>
+                ဓမ္မစကူးလ်မှာ စာအုပ်များမှတစ်ဆင့် အသိပညာတွေ ရယူနိုင်သလို
+                ပျော်ရွှင်စရာ လှုပ်ရှားမှုများမှတစ်ဆင့်လည်း
+                အတွေ့အကြုံအသစ်တွေကို ရရှိနိုင်ပါတယ်။
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <!-- LIBRARY SECTION -->
+
+    <section class="library">
+
+        <img class="library-sticker"
+            src="https://dl6.glitter-graphics.net/pub/1643/1643546hcfvbtvsbb.gif"
+            alt="Decorative book sticker">
+
+        <div class="section-heading">
+
+            <div class="section-label">
+                ဓမ္မပညာရေး စာကြည့်တိုက်
+            </div>
+
+            <h2>
+                အတန်းအလိုက် ဓမ္မစကူးလ်<br>
+                ကျောင်းသားကိုင်စာအုပ်များ
+            </h2>
+
+            <p>
+                ဓမ္မပညာကို ပိုမိုလေ့လာသင်ယူနိုင်ဖို့အတွက်
+                အတန်းအလိုက် စီစဉ်ထားတဲ့ ကျောင်းသားကိုင်စာအုပ်များကို
+                ဒီနေရာမှာ စုစည်းပေးထားပါတယ်။
+                မိမိတို့ရဲ့ အတန်းနဲ့ ကိုက်ညီတဲ့ စာအုပ်ကို ရွေးချယ်ပြီး
+                ဗုဒ္ဓဘာသာအခြေခံအသိပညာများကို လေ့လာဖတ်ရှုနိုင်ပါတယ်။
+            </p>
+
+        </div>
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <!-- GRADE 1 -->
+
+                <div class="col-6 col-lg-4">
+
+                    <div class="book-card">
+
+                        <div class="book-cover">
+                            <img src="g1.jpg"
+                                alt="Grade 1 Dhamma School Student Book cover">
+                        </div>
+
+                        <h5>အတန်း (၁)</h5>
+
+                        <p>ဓမ္မစကူးလ် ကျောင်းသားကိုင်စာအုပ်</p>
+
+                        <a href="DS G-1 Student Book.pdf"
+                            target="_blank" rel="noopener"
+                            class="book-button">
+                            စာအုပ်ကို ဖတ်ရှုရန်
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GRADE 2 -->
+
+                <div class="col-6 col-lg-4">
+
+                    <div class="book-card">
+
+                        <div class="book-cover">
+                            <img src="g2.jpg"
+                                alt="Grade 2 Dhamma School Student Book cover">
+                        </div>
+
+                        <h5>အတန်း (၂)</h5>
+
+                        <p>ဓမ္မစကူးလ် ကျောင်းသားကိုင်စာအုပ်</p>
+
+                        <a href="DS G-2 Student Book.pdf"
+                            target="_blank" rel="noopener"
+                            class="book-button">
+                            စာအုပ်ကို ဖတ်ရှုရန်
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GRADE 3 -->
+
+                <div class="col-6 col-lg-4">
+
+                    <div class="book-card">
+
+                        <div class="book-cover">
+                            <img src="g3.jpg"
+                                alt="Grade 3 Dhamma School Student Book cover">
+                        </div>
+
+                        <h5>အတန်း (၃)</h5>
+
+                        <p>ဓမ္မစကူးလ် ကျောင်းသားကိုင်စာအုပ်</p>
+
+                        <a href="DS G-3 Student Book.pdf"
+                            target="_blank" rel="noopener"
+                            class="book-button">
+                            စာအုပ်ကို ဖတ်ရှုရန်
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GRADE 4 -->
+
+                <div class="col-6 col-lg-4">
+
+                    <div class="book-card">
+
+                        <div class="book-cover">
+                            <img src="g4.jpg"
+                                alt="Grade 4 Dhamma School Student Book cover">
+                        </div>
+
+                        <h5>အတန်း (၄)</h5>
+
+                        <p>ဓမ္မစကူးလ် ကျောင်းသားကိုင်စာအုပ်</p>
+
+                        <a href="DS G-4 Student Book.pdf"
+                            target="_blank" rel="noopener"
+                            class="book-button">
+                            စာအုပ်ကို ဖတ်ရှုရန်
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GRADE 5 -->
+
+                <div class="col-6 col-lg-4">
+
+                    <div class="book-card">
+
+                        <div class="book-cover">
+                            <img src="g5.jpg"
+                                alt="Grade 5 Dhamma School Student Book cover">
+                        </div>
+
+                        <h5>အတန်း (၅)</h5>
+
+                        <p>ဓမ္မစကူးလ် ကျောင်းသားကိုင်စာအုပ်</p>
+
+                        <a href="DS G-5 Student Book.pdf"
+                            target="_blank" rel="noopener"
+                            class="book-button">
+                            စာအုပ်ကို ဖတ်ရှုရန်
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GRADE 6 -->
+
+                <div class="col-6 col-lg-4">
+
+                    <div class="book-card">
+
+                        <div class="book-cover">
+                            <img src="g6.jpg"
+                                alt="Grade 6 Dhamma School Student Book cover">
+                        </div>
+
+                        <h5>အတန်း (၆)</h5>
+
+                        <p>ဓမ္မစကူးလ် ကျောင်းသားကိုင်စာအုပ်</p>
+
+                        <a href="DS G-6 Student Book.pdf"
+                            target="_blank" rel="noopener"
+                            class="book-button">
+                            စာအုပ်ကို ဖတ်ရှုရန်
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GRADE 7 -->
+
+                <div class="col-6 col-lg-4">
+
+                    <div class="book-card">
+
+                        <div class="book-cover">
+                            <img src="g7.jpg"
+                                alt="Grade 7 Dhamma School Student Book cover">
+                        </div>
+
+                        <h5>အတန်း (၇)</h5>
+
+                        <p>ဓမ္မစကူးလ် ကျောင်းသားကိုင်စာအုပ်</p>
+
+                        <a href="DS G-7 Student Book.pdf"
+                            target="_blank" rel="noopener"
+                            class="book-button">
+                            စာအုပ်ကို ဖတ်ရှုရန်
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GRADE 8 -->
+
+                <div class="col-6 col-lg-4">
+
+                    <div class="book-card">
+
+                        <div class="book-cover">
+                            <img src="g8.jpg"
+                                alt="Grade 8 Dhamma School Student Book cover">
+                        </div>
+
+                        <h5>အတန်း (၈)</h5>
+
+                        <p>ဓမ္မစကူးလ် ကျောင်းသားကိုင်စာအုပ်</p>
+
+                        <a href="DS G-8 Student Book.pdf"
+                            target="_blank" rel="noopener"
+                            class="book-button">
+                            စာအုပ်ကို ဖတ်ရှုရန်
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GRADE 9 -->
+
+                <div class="col-6 col-lg-4">
+
+                    <div class="book-card">
+
+                        <div class="book-cover">
+                            <img src="g9.jpg"
+                                alt="Grade 9 Dhamma School Student Book cover">
+                        </div>
+
+                        <h5>အတန်း (၉)</h5>
+
+                        <p>ဓမ္မစကူးလ် ကျောင်းသားကိုင်စာအုပ်</p>
+
+                        <a href="DS G- 9 Student Book.pdf"
+                            target="_blank" rel="noopener"
+                            class="book-button">
+                            စာအုပ်ကို ဖတ်ရှုရန်
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <p class="library-note">
+            မှတ်ချက် - ဤစာအုပ်များကို PDF ဖိုင်ပုံစံဖြင့် ဖတ်ရှုနိုင်ပါသည်။
+        </p>
+
+    </section>
+
+
+    <!-- ACTIVITIES SECTION -->
+
+    <section class="activities">
+
+        <img class="activity-sticker one"
+            src="https://dl9.glitter-graphics.net/pub/421/421169ih67u5dhe5.gif"
+            alt="Flower sticker">
+
+        <img class="activity-sticker two"
+            src="https://dl5.glitter-graphics.net/pub/846/846915z53p1ilugs.gif"
+            alt="Flower sticker">
+
+        <div class="section-heading">
+
+            <div class="section-label">
+                ပျော်ရွှင်စရာ လှုပ်ရှားမှုများ
+            </div>
+
+            <h2>
+                စာသင်ခန်းပြင်ပမှာလည်း<br>
+                ပျော်ရွှင်စွာ သင်ယူကြမယ်။
+            </h2>
+
+            <p>
+                ဓမ္မစကူးလ်မှာ စာအုပ်တွေဖတ်ရှုလေ့လာရုံသာမက
+                ပျော်ရွှင်စရာ လှုပ်ရှားမှုတွေနဲ့လည်း အသိပညာတွေကို
+                ရယူနိုင်ပါတယ်။ အတူတကွ ဖန်တီးခြင်း၊ ဆွေးနွေးခြင်းနဲ့
+                ပူးပေါင်းဆောင်ရွက်ခြင်းတွေကနေ လက်တွေ့ဘဝမှာ
+                အသုံးဝင်တဲ့ အရည်အချင်းတွေကိုလည်း သင်ယူနိုင်ပါတယ်။
+            </p>
+
+        </div>
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <!-- COLORING -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="activity-card">
+
+                        <div class="activity-image">
+
+                            <img src="https://images.openai.com/static-rsc-4/OpDoxGrQ60Nfhj6EqvGJxzrdPm9OJBdBt0odM_359mEwsAmOfvkjZg8eF482bwo4h3yNPDr-tB40meSH7lWXCFf3LNKXdFgE6YVgdjI7Y7vmOG1RPKTuPx8lw5cuGgCpU85MjWBytnj4rUtuv2aTsepJ0ZyVpmcUMchKB_Qvu1gaFwngA-XNHVz-tZ5ikf37?purpose=fullsize"
+                                alt="Art and coloring materials">
+
+                        </div>
+
+                        <div class="activity-info">
+
+                            <div class="activity-number">ACTIVITY 01</div>
+
+                            <h4>ပုံများကို အရောင်ခြယ်ခြင်း</h4>
+
+                            <p>
+                                အရောင်မျိုးစုံကို အသုံးပြုပြီး ပုံများကို
+                                အရောင်ခြယ်ရင်း တီထွင်ဖန်တီးနိုင်စွမ်းနဲ့
+                                အာရုံစူးစိုက်မှုကို တိုးတက်စေပါတယ်။
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DRAWING -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="activity-card">
+
+                        <div class="activity-image">
+
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToeP467PxNKWqFJJPqMgdjra04cY3RZBAOrmSkucokZvSBq82cqPmGbvY&s=10"
+                                alt="Drawing and creative art">
+
+                        </div>
+
+                        <div class="activity-info">
+
+                            <div class="activity-number">ACTIVITY 02</div>
+
+                            <h4>ပုံဆွဲခြင်း</h4>
+
+                            <p>
+                                မိမိတို့ရဲ့ စိတ်ကူးစိတ်သန်းတွေကို ပုံများအဖြစ်
+                                ဖော်ပြရင်း အတွေးအခေါ်နဲ့ ဖန်တီးနိုင်စွမ်းကို
+                                လေ့ကျင့်နိုင်ပါတယ်။
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PLANTING -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="activity-card">
+
+                        <div class="activity-image">
+
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGBOgiCiVd8krcnYuZEV0Xw85Y3t9IV0Km86Ul_xSyc7nft26yI1Lib8jw&s=10"
+                                alt="Planting and gardening">
+
+                        </div>
+
+                        <div class="activity-info">
+
+                            <div class="activity-number">ACTIVITY 03</div>
+
+                            <h4>သစ်ပင်စိုက်ပျိုးခြင်း</h4>
+
+                            <p>
+                                သစ်ပင်များ စိုက်ပျိုးပြုစုခြင်းမှတစ်ဆင့်
+                                သဘာဝပတ်ဝန်းကျင်ကို ချစ်မြတ်နိုးတတ်ပြီး
+                                ထိန်းသိမ်းစောင့်ရှောက်လိုစိတ် ဖြစ်ပေါ်လာစေပါတယ်။
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GROUP DISCUSSION -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="activity-card">
+
+                        <div class="activity-image">
+
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3G20VXthnpN0JRt4Mv7umt-0mK131jcs0fCpsuuK-CQ&s=10"
+                                alt="Group discussion and teamwork">
+
+                        </div>
+
+                        <div class="activity-info">
+
+                            <div class="activity-number">ACTIVITY 04</div>
+
+                            <h4>အဖွဲ့လိုက် ဆွေးနွေးခြင်း</h4>
+
+                            <p>
+                                အကြောင်းအရာတစ်ခုကို အတူတကွ ဆွေးနွေးရင်း
+                                မိမိတို့ရဲ့ အမြင်တွေကို မျှဝေတတ်လာပြီး
+                                အခြားသူတွေရဲ့ အတွေးအမြင်တွေကိုလည်း
+                                လေးစားတတ်လာစေပါတယ်။
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CLASSROOM GAMES -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="activity-card">
+
+                        <div class="activity-image">
+
+                            <img src="https://media.gettyimages.com/id/541633908/photo/yangon-burma-young-students-alongside-monks-and-teachers-sing-at-the-beginning-of-their-class.jpg?s=612x612&w=gi&k=20&c=4txBXPuq-tvPFdUc2KDBavXm0LSRY3fbE_yg-nQDIS4="
+                                alt="Children enjoying classroom activities">
+
+                        </div>
+
+                        <div class="activity-info">
+
+                            <div class="activity-number">ACTIVITY 05</div>
+
+                            <h4>စာသင်ခန်းတွင်း ပျော်ရွှင်စရာ ဂိမ်းများ</h4>
+
+                            <p>
+                                ပညာပေးဂိမ်းများနဲ့ ပျော်ရွှင်စွာ ကစားရင်း
+                                သင်ခန်းစာတွေကို ပိုမိုမှတ်မိလွယ်စေပြီး
+                                အချင်းချင်း ရင်းနှီးမှုကိုလည်း တိုးစေပါတယ်။
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GROUP PROJECTS -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="activity-card">
+
+                        <div class="activity-image">
+
+                            <img src="https://media.gettyimages.com/id/541633922/photo/yangon-burma-young-students-read-class-workbooks-before-their-sunday-lesson-at-one-of-the.jpg?s=612x612&w=gi&k=20&c=pm55E_EiW2FRGJ6GiwdZQHhbkz14xNI629eaBHv4cIw="
+                                alt="Students working together">
+
+                        </div>
+
+                        <div class="activity-info">
+
+                            <div class="activity-number">ACTIVITY 06</div>
+
+                            <h4>အဖွဲ့လိုက် ပရောဂျက်များ</h4>
+
+                            <p>
+                                အတူတကွ စီစဉ်ပြီး လုပ်ငန်းတစ်ခုကို
+                                အကောင်အထည်ဖော်ခြင်းက တာဝန်ယူတတ်မှု၊
+                                ပူးပေါင်းဆောင်ရွက်မှုနဲ့ ပြဿနာဖြေရှင်းနိုင်စွမ်းတို့ကို
+                                တိုးတက်စေပါတယ်။
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ENCOURAGEMENT -->
+
+    <section class="encouragement">
+
+        <img class="encouragement-sticker"
+            src="https://dl.glitter-graphics.net/pub/245/245911fb12x649qm.gif"
+            alt="Sparkling stars">
+
+        <h2>
+            သင်ယူခြင်းဟာ ပျော်ရွှင်စရာ<br>
+            ခရီးတစ်ခုပါ။
+        </h2>
+
+        <p>
+            လှုပ်ရှားမှုတိုင်းမှာ သင်ယူစရာ အတွေ့အကြုံအသစ်တွေ ရှိနေပါတယ်။
+            သူငယ်ချင်းတွေနဲ့အတူ ဖန်တီးခြင်း၊ ဆွေးနွေးခြင်းနဲ့
+            ပူးပေါင်းဆောင်ရွက်ခြင်းတွေကနေ အသိပညာသာမက
+            ကောင်းမွန်တဲ့ အလေ့အကျင့်တွေနဲ့ တန်ဖိုးရှိတဲ့
+            အမှတ်တရတွေကိုလည်း ရရှိနိုင်ပါတယ်။
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="row g-4">
+
+            <div class="col-lg-5">
+
+                <div class="footer-brand">
+                    The Light of Dhamma
+                </div>
+
+                <p>
+                    Exploring the value of Dhamma education, preserving cultural traditions,
+                    and sharing the light of knowledge with future generations.
+                </p>
+
+            </div>
+
+            <div class="col-lg-3">
+
+                <h6>QUICK LINKS</h6>
+
+                <a href="index.html">Home</a>
+
+                <a href="about.html">About Dhamma Schools</a>
+
+                <a href="activities.html">Education & Activities</a>
+
+                <a href="involved.html">Get Involved</a>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <h6>OUR PURPOSE</h6>
+
+                <p>
+                    To nurture knowledge, kindness, good values, and mindful living
+                    through Dhamma education.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            © 2026 The Light of Dhamma. All rights reserved.
+
+        </div>
+
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

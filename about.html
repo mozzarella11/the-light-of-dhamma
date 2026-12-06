@@ -1,0 +1,1336 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ဓမ္မစကူးလ်များအကြောင်း | The Light of Dhamma</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #faf7ef;
+            --green: #263f30;
+            --dark-green: #172d22;
+            --gold: #c5a15b;
+            --brown: #76634a;
+        }
+
+        body {
+            background: var(--cream);
+            color: var(--dark-green);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: var(--green);
+            padding: 20px 7%;
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            color: white !important;
+            font-weight: 600;
+        }
+
+        .navbar-nav .nav-link {
+            color: white;
+            font-size: 13px;
+            margin-left: 22px;
+            transition: 0.3s;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: var(--gold);
+        }
+
+        .navbar-toggler {
+            border: 1px solid white;
+        }
+
+        .navbar-toggler-icon {
+            filter: brightness(0) invert(1);
+        }
+
+        /* GENERAL */
+
+        .eyebrow {
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .small-line {
+            width: 55px;
+            height: 2px;
+            background: var(--gold);
+            margin: 22px 0;
+        }
+
+        /* HERO */
+
+        .hero {
+            padding: 85px 9%;
+            min-height: 570px;
+            display: flex;
+            align-items: center;
+            background: var(--dark-green);
+            color: white;
+        }
+
+        .hero-text {
+            padding-right: 35px;
+        }
+
+        .hero h1 {
+            font-size: clamp(48px, 6vw, 75px);
+            line-height: 1.12;
+            margin-bottom: 25px;
+        }
+
+        .hero p {
+            color: #d5d9d1;
+            font-size: 14px;
+            line-height: 2;
+            max-width: 460px;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 410px;
+            object-fit: cover;
+            border: 8px solid rgba(255,255,255,0.08);
+        }
+
+        .hero-caption {
+            color: #d5d9d1;
+            font-size: 11px;
+            margin-top: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* INTRODUCTION */
+
+        .intro {
+            padding: 120px 10%;
+        }
+
+        .intro-visual {
+            position: relative;
+            padding: 0 35px 45px 0;
+        }
+
+        .intro-main-image {
+            width: 85%;
+            height: 430px;
+            object-fit: cover;
+        }
+
+        .intro-small-image {
+            position: absolute;
+            width: 48%;
+            height: 230px;
+            object-fit: cover;
+            right: 0;
+            bottom: 0;
+            border: 9px solid var(--cream);
+        }
+
+        .intro-text {
+            padding-left: 35px;
+        }
+
+        .intro-text h2 {
+            font-size: clamp(36px, 4.5vw, 52px);
+            line-height: 1.2;
+            color: var(--green);
+            margin-bottom: 25px;
+        }
+
+        .intro-text p {
+            font-size: 14px;
+            line-height: 2;
+            color: #756e61;
+            margin-bottom: 17px;
+        }
+
+        /* HISTORY SECTION */
+
+        .history {
+            background: #eee8d9;
+            padding: 100px 10%;
+        }
+
+        .history-heading {
+            max-width: 650px;
+            margin-bottom: 55px;
+        }
+
+        .history-heading h2 {
+            color: var(--green);
+            font-size: clamp(36px, 5vw, 55px);
+            line-height: 1.2;
+        }
+
+        .history-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 65px;
+            align-items: center;
+        }
+
+        .history-image {
+            width: 100%;
+            height: 390px;
+            object-fit: cover;
+        }
+
+        .history-text {
+            padding: 20px 0;
+        }
+
+        .history-text p {
+            color: #756e61;
+            font-size: 14px;
+            line-height: 2;
+            margin-bottom: 20px;
+        }
+
+        .history-note {
+            border-left: 2px solid var(--gold);
+            padding-left: 20px;
+            margin-top: 30px;
+            color: var(--green);
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            line-height: 1.6;
+        }
+
+        /* PURPOSE SECTION */
+
+        .purpose {
+            padding: 120px 9%;
+            background: #faf7ef;
+        }
+
+        .purpose-layout {
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 100px;
+            align-items: start;
+        }
+
+        .purpose-heading {
+            position: sticky;
+            top: 120px;
+        }
+
+        .purpose-heading .eyebrow {
+            color: #a18149;
+            letter-spacing: 3px;
+            font-size: 11px;
+            margin-bottom: 22px;
+        }
+
+        .purpose-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(38px, 5vw, 60px);
+            color: var(--green);
+            line-height: 1.15;
+            margin-bottom: 25px;
+        }
+
+        .purpose-heading p {
+            color: #766f61;
+            font-size: 14px;
+            line-height: 2;
+            max-width: 370px;
+        }
+
+        .purpose-heading .purpose-line {
+            width: 65px;
+            height: 3px;
+            background: var(--gold);
+            margin: 30px 0;
+        }
+
+        .purpose-list {
+            border-top: 1px solid #dcd4c3;
+        }
+
+        .purpose-item {
+            display: grid;
+            grid-template-columns: 75px 1fr;
+            gap: 25px;
+            padding: 35px 25px;
+            border-bottom: 1px solid #dcd4c3;
+            transition: 0.35s;
+        }
+
+        .purpose-item:hover {
+            background: #eeeadd;
+            padding-left: 35px;
+        }
+
+        .purpose-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: #b4955e;
+            line-height: 1;
+        }
+
+        .purpose-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            color: var(--green);
+            margin-bottom: 12px;
+        }
+
+        .purpose-item p {
+            font-size: 13px;
+            line-height: 1.9;
+            color: #766f61;
+            max-width: 470px;
+            margin: 0;
+        }
+
+        .purpose-bottom {
+            margin-top: 35px;
+            padding: 25px 30px;
+            background: var(--green);
+            color: #fffdf8;
+        }
+
+        .purpose-bottom p {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* WHAT STUDENTS LEARN */
+
+        .learning {
+            padding: 110px 8%;
+            background: var(--green);
+            color: #fffdf8;
+        }
+
+        .learning-heading {
+            max-width: 750px;
+            margin-bottom: 65px;
+        }
+
+        .learning-heading .eyebrow {
+            color: #d6b875;
+        }
+
+        .learning-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(35px, 5vw, 55px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .learning-heading p {
+            color: #c4cec2;
+            font-size: 14px;
+            line-height: 1.9;
+            max-width: 580px;
+        }
+
+        .learning-layout {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 65px;
+            align-items: center;
+        }
+
+        .learning-image {
+            width: 100%;
+            height: 550px;
+            object-fit: cover;
+            filter: sepia(15%);
+        }
+
+        .learning-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px 30px;
+        }
+
+        .learning-item {
+            padding-top: 20px;
+            border-top: 1px solid #718071;
+        }
+
+        .learning-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            color: #e2c58b;
+            margin-bottom: 13px;
+        }
+
+        .learning-item p {
+            color: #d0d8ce;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        /* LEARNING PATHWAY */
+
+        .pathway {
+            padding: 110px 8%;
+            background: var(--cream);
+        }
+
+        .pathway-heading {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 70px;
+        }
+
+        .pathway-heading .eyebrow {
+            color: #a18149;
+            font-size: 11px;
+            letter-spacing: 3px;
+            margin-bottom: 18px;
+        }
+
+        .pathway-heading h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--green);
+            font-size: clamp(34px, 5vw, 48px);
+            margin-bottom: 18px;
+        }
+
+        .pathway-heading p {
+            color: #766f61;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .pathway-list {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .pathway-item {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 30px;
+            padding: 30px 0;
+            border-top: 1px solid #ddd5c5;
+            align-items: start;
+        }
+
+        .pathway-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 35px;
+            color: #b4955e;
+        }
+
+        .pathway-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            color: var(--green);
+            margin-bottom: 10px;
+        }
+
+        .pathway-item p {
+            color: #766f61;
+            font-size: 13px;
+            line-height: 1.9;
+            max-width: 600px;
+            margin: 0;
+        }
+
+        /* CLOSING SECTION */
+
+        .cta {
+            padding: 100px 8%;
+            background: #e7ddc9;
+            text-align: center;
+        }
+
+        .cta .eyebrow {
+            color: #927344;
+            letter-spacing: 3px;
+            font-size: 11px;
+            margin-bottom: 20px;
+        }
+
+        .cta h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--green);
+            font-size: clamp(35px, 5vw, 55px);
+            max-width: 700px;
+            margin: 0 auto 20px;
+        }
+
+        .cta p {
+            color: #766f61;
+            font-size: 14px;
+            line-height: 1.9;
+            max-width: 570px;
+            margin: 0 auto 30px;
+        }
+
+        .cta a {
+            display: inline-block;
+            padding: 15px 28px;
+            background: var(--green);
+            color: #fffdf8;
+            text-decoration: none;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            transition: 0.3s;
+        }
+
+        .cta a:hover {
+            background: #a18149;
+            transform: translateY(-3px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #172d22;
+            color: #fffdf8;
+            padding: 75px 8% 25px;
+        }
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            color: #d6b875;
+            margin-bottom: 20px;
+        }
+
+        footer p {
+            font-size: 12px;
+            line-height: 1.9;
+            color: #b7c0b7;
+            max-width: 350px;
+        }
+
+        footer h6 {
+            color: #d6b875;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            margin-bottom: 22px;
+        }
+
+        footer a {
+            color: #d6d9d2;
+            text-decoration: none;
+            font-size: 12px;
+            display: block;
+            margin-bottom: 12px;
+            transition: 0.3s;
+        }
+
+        footer a:hover {
+            color: #d6b875;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #34463a;
+            margin-top: 35px;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 11px;
+            color: #9da99e;
+        }
+
+        /* SCROLL ANIMATION */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.8s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 768px) {
+
+            .navbar {
+                padding: 15px 5%;
+            }
+
+            .navbar-nav .nav-link {
+                margin: 8px 0;
+            }
+
+            .hero {
+                padding: 65px 8%;
+            }
+
+            .hero-text {
+                padding-right: 0;
+                margin-bottom: 35px;
+            }
+
+            .hero-image {
+                height: 300px;
+            }
+
+            .intro,
+            .history {
+                padding: 75px 8%;
+            }
+
+            .intro-visual {
+                padding: 0 20px 35px 0;
+            }
+
+            .intro-main-image {
+                height: 330px;
+            }
+
+            .intro-small-image {
+                height: 170px;
+            }
+
+            .intro-text {
+                padding: 35px 0 0;
+            }
+
+            .history-layout,
+            .learning-layout {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .history-image,
+            .learning-image {
+                height: 320px;
+            }
+
+            .purpose,
+            .learning,
+            .pathway {
+                padding: 75px 8%;
+            }
+
+            .purpose-layout {
+                grid-template-columns: 1fr;
+                gap: 45px;
+            }
+
+            .purpose-heading {
+                position: static;
+            }
+
+            .purpose-item {
+                grid-template-columns: 50px 1fr;
+                gap: 15px;
+                padding: 28px 10px;
+            }
+
+            .purpose-item:hover {
+                padding-left: 15px;
+            }
+
+            .purpose-number {
+                font-size: 29px;
+            }
+
+            .purpose-item h3 {
+                font-size: 22px;
+            }
+
+            .purpose-bottom {
+                padding: 22px;
+            }
+
+            .purpose-bottom p {
+                font-size: 17px;
+            }
+
+            .learning-list {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .pathway-item {
+                grid-template-columns: 55px 1fr;
+                gap: 15px;
+            }
+
+            .pathway-number {
+                font-size: 28px;
+            }
+
+            .cta {
+                padding: 75px 8%;
+            }
+
+            footer {
+                padding: 60px 8% 25px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg sticky-top">
+
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="index.html">
+            The Light of Dhamma
+        </a>
+
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false"
+            aria-label="Toggle navigation">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="about.html">
+                        About Dhamma Schools
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="activities.html">
+                        Education & Activities
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="involved.html">
+                        Get Involved
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- HERO -->
+
+<header class="hero">
+
+    <div class="container-fluid">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-6 hero-text reveal">
+
+                <div class="eyebrow">
+                    ဓမ္မစကူးလ်များအကြောင်း
+                </div>
+
+                <h1>
+                    တရားဓမ္မ၏ အနှစ်သာရနှင့် ပညာရေး
+                </h1>
+
+                <p>
+                    ဓမ္မစကူးလ်များ ဘာကြောင့် အရေးပါသလဲ၊ ဗုဒ္ဓဘာသာပညာရေးက
+                    ကလေးလူငယ်တွေရဲ့ ဘဝအပေါ် ဘယ်လိုအကျိုးပြုနိုင်သလဲဆိုတာ
+                    အတူတကွ လေ့လာကြည့်ကြရအောင်။
+                </p>
+
+            </div>
+
+            <div class="col-lg-6 reveal">
+
+                <img class="hero-image"
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8ofgD6ZynltiMKkPfeazM-300dW2DMRaM--3P3PMFgItUtYIlEhg16tgI&s=10"
+                    alt="တရားဓမ္မဆိုင်ရာ ပုံရိပ်">
+
+                <div class="hero-caption">
+                    ပညာ၊ ဉာဏ်ပညာနှင့် နားလည်သဘောပေါက်မှုတို့ကို လက်ဆင့်ကမ်းပေးသော အစဉ်အလာ
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- INTRODUCTION -->
+
+<section class="intro">
+
+    <div class="row align-items-center g-5">
+
+        <div class="col-lg-6 reveal">
+
+            <div class="intro-visual">
+
+                <img class="intro-main-image"
+                    src="ဓမ္မစကူးလ်ဆိုတာ ဘာလဲ။.jpg"
+                    alt="ဓမ္မစကူးလ်အကြောင်း">
+
+                <img class="intro-small-image"
+                    src="ဓမ္မစကူးလ်ဆိုတာ ဘာလဲ။_01.jpg"
+                    alt="ဓမ္မစကူးလ်သင်ကြားမှု">
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-6 reveal">
+
+            <div class="intro-text">
+
+                <div class="eyebrow">
+                    ဓမ္မပညာရေးကို လေ့လာခြင်း
+                </div>
+
+                <h2>
+                    ဓမ္မစကူးလ်ဆိုတာ ဘာလဲ။
+                </h2>
+
+                <div class="small-line"></div>
+
+                <p>
+                    ဓမ္မစကူးလ်ဆိုတာ ကလေးလူငယ်တွေ ဗုဒ္ဓဘာသာရဲ့ အဆုံးအမတွေကို
+                    လေ့လာနိုင်ပြီး ကိုယ်ကျင့်တရားကောင်းမွန်ဖို့နဲ့ မြန်မာ့ရိုးရာ
+                    ယဉ်ကျေးမှုတွေကို သိရှိနားလည်လာဖို့ သင်ကြားပေးတဲ့
+                    ပညာရေးကျောင်းတစ်မျိုး ဖြစ်ပါတယ်။
+                </p>
+
+                <p>
+                    ဓမ္မစကူးလ်တွေကို ဘုန်းကြီးကျောင်းတွေ၊ ဘာသာရေးအသင်းအဖွဲ့တွေနဲ့
+                    ရပ်ရွာလူထုရဲ့ ပူးပေါင်းကူညီမှုတို့နဲ့ ဖွင့်လှစ်သင်ကြားလေ့ရှိပါတယ်။
+                    ဒီကျောင်းတွေမှာ ကလေးတွေဟာ ပုံမှန်ကျောင်းစာတွေအပြင်
+                    ဗုဒ္ဓဘာသာဆိုင်ရာ အသိပညာတွေနဲ့ နေ့စဉ်ဘဝမှာ အသုံးဝင်တဲ့
+                    ကိုယ်ကျင့်တရားတွေကိုပါ သင်ယူခွင့်ရကြပါတယ်။
+                </p>
+
+                <p>
+                    ဓမ္မစကူးလ်တွေရဲ့ ရည်ရွယ်ချက်က ဘာသာရေးစာပေတွေကို
+                    သင်ကြားပေးရုံသာ မဟုတ်ပါဘူး။ ကလေးလူငယ်တွေကို
+                    အကောင်းအဆိုး ခွဲခြားသိမြင်တတ်သူ၊ သူတစ်ပါးကို လေးစားတတ်သူ၊
+                    တာဝန်ယူတတ်သူတွေအဖြစ် ကြီးပြင်းလာစေဖို့လည်း
+                    လမ်းညွှန်ပေးတာ ဖြစ်ပါတယ်။
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- HISTORY AND CULTURAL CONNECTION -->
+
+<section class="history">
+
+    <div class="history-heading reveal">
+
+        <div class="eyebrow">
+            ယဉ်ကျေးမှုနှင့် အမွေအနှစ်
+        </div>
+
+        <h2>
+            မျိုးဆက်အဆက်ဆက် လက်ဆင့်ကမ်းလာခဲ့သော အစဉ်အလာ
+        </h2>
+
+    </div>
+
+    <div class="history-layout">
+
+        <div class="reveal">
+
+            <img class="history-image"
+                src="မျိုးဆက်အဆက်ဆက်.jpg"
+                alt="မြန်မာ့ယဉ်ကျေးမှုနှင့် အစဉ်အလာ">
+
+        </div>
+
+        <div class="history-text reveal">
+
+            <p>
+                ဗုဒ္ဓဘာသာဟာ မြန်မာ့ယဉ်ကျေးမှုနဲ့ လူမှုဘဝမှာ ရှေးယခင်ကတည်းက
+                အရေးပါတဲ့ အခန်းကဏ္ဍတစ်ခုအဖြစ် ပါဝင်လာခဲ့ပါတယ်။
+                အရင်ခေတ်တွေမှာ ဘုန်းကြီးကျောင်းတွေဟာ ဘာသာရေးစာပေတွေ
+                သင်ယူရာနေရာတွေသာမက စာပေဗဟုသုတတွေ မျှဝေရာ၊
+                တရားဓမ္မ လေ့လာရာနဲ့ ရပ်ရွာလူထု စုဝေးတိုင်ပင်ရာ
+                နေရာတွေလည်း ဖြစ်ခဲ့ပါတယ်။
+            </p>
+
+            <p>
+                ဒီလို ရှေးအစဉ်အလာကောင်းတွေကို ဓမ္မစကူးလ်တွေကနေတစ်ဆင့်
+                ယနေ့ခေတ် ကလေးလူငယ်တွေဆီ ဆက်လက်လက်ဆင့်ကမ်းပေးနေပါတယ်။
+                ဗုဒ္ဓမြတ်စွာဘုရားရဲ့ အဆုံးအမတွေကို နားလည်လာစေသလို
+                မိမိတို့ရဲ့ ယဉ်ကျေးမှုနဲ့ တန်ဖိုးထားစရာ ရိုးရာဓလေ့တွေကိုလည်း
+                သိရှိမြတ်နိုးလာစေပါတယ်။
+            </p>
+
+            <div class="history-note">
+                အတိတ်က အမွေအနှစ်ကောင်းတွေကို ထိန်းသိမ်းရင်း
+                အနာဂတ်မျိုးဆက်သစ်တွေဆီ ဆက်လက်လက်ဆင့်ကမ်းပေးခြင်း။
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PURPOSE -->
+
+<section class="purpose">
+
+    <div class="purpose-layout">
+
+        <div class="purpose-heading reveal">
+
+            <div class="eyebrow">
+                ဓမ္မစကူးလ်များ၏ အရေးပါမှု
+            </div>
+
+            <h2>
+                စာသင်ယူခြင်းထက် ပိုမိုအဖိုးတန်သော အတွေ့အကြုံများ
+            </h2>
+
+            <div class="purpose-line"></div>
+
+            <p>
+                ဓမ္မစကူးလ်တွေဟာ ဗုဒ္ဓဘာသာအကြောင်း သင်ယူရတဲ့နေရာတွေ
+                သက်သက်မဟုတ်ပါဘူး။ ကလေးလူငယ်တွေကို စိတ်ထားကောင်းမွန်လာစေဖို့၊
+                မှန်ကန်တဲ့ အကျင့်စာရိတ္တတွေ ပျိုးထောင်ပေးဖို့နဲ့
+                မိသားစု၊ ပတ်ဝန်းကျင်အပေါ် မိမိတို့ရဲ့ အပြုအမူတွေက
+                ဘယ်လိုအကျိုးသက်ရောက်မှုရှိနိုင်တယ်ဆိုတာ နားလည်လာစေဖို့
+                ကူညီပေးတဲ့ နေရာတွေလည်း ဖြစ်ပါတယ်။
+            </p>
+
+        </div>
+
+        <div class="purpose-content">
+
+            <div class="purpose-list">
+
+                <div class="purpose-item reveal">
+
+                    <div class="purpose-number">၀၁</div>
+
+                    <div>
+                        <h3>ကိုယ်ကျင့်တရားကောင်းမွန်လာစေရန်</h3>
+
+                        <p>
+                            ရိုးသားမှု၊ သည်းခံမှု၊ ကြင်နာမှုနဲ့ တာဝန်ယူတတ်မှုတို့လို
+                            ကောင်းမွန်တဲ့ အကျင့်တရားတွေကို သင်ယူပြီး နေ့စဉ်ဘဝမှာ
+                            လက်တွေ့ကျင့်သုံးတတ်လာစေပါတယ်။
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="purpose-item reveal">
+
+                    <div class="purpose-number">၀၂</div>
+
+                    <div>
+                        <h3>ရိုးရာယဉ်ကျေးမှုကို ထိန်းသိမ်းရန်</h3>
+
+                        <p>
+                            ဗုဒ္ဓဘာသာနဲ့ သက်ဆိုင်တဲ့ ရိုးရာဓလေ့တွေ၊ ပွဲတော်တွေနဲ့
+                            ယဉ်ကျေးမှုအမွေအနှစ်တွေအကြောင်း သိရှိလာစေပြီး
+                            မိမိတို့ရဲ့ ရိုးရာဓလေ့တွေကို တန်ဖိုးထားတတ်လာစေပါတယ်။
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="purpose-item reveal">
+
+                    <div class="purpose-number">၀၃</div>
+
+                    <div>
+                        <h3>အသိပညာနှင့် ဆင်ခြင်တွေးခေါ်နိုင်စွမ်း တိုးတက်စေရန်</h3>
+
+                        <p>
+                            ဗုဒ္ဓမြတ်စွာဘုရားရဲ့ အဆုံးအမတွေကို လေ့လာရင်း
+                            အကြောင်းအကျိုးကို ဆင်ခြင်တတ်လာပြီး အရာရာကို
+                            သေချာစဉ်းစားဆုံးဖြတ်နိုင်ဖို့ အထောက်အကူပြုပါတယ်။
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="purpose-item reveal">
+
+                    <div class="purpose-number">၀၄</div>
+
+                    <div>
+                        <h3>လူမှုအသိုင်းအဝိုင်းအတွင်း စည်းလုံးမှုရှိစေရန်</h3>
+
+                        <p>
+                            ကျောင်းသားတွေ၊ မိသားစုတွေနဲ့ ရပ်ရွာလူထုတို့
+                            အတူတကွ သင်ယူလှုပ်ရှားခွင့်ရစေပြီး အချင်းချင်း
+                            ရင်းနှီးချစ်ခင်မှုနဲ့ ကူညီရိုင်းပင်းတတ်တဲ့ စိတ်ဓာတ်ကို
+                            ပိုမိုတိုးပွားလာစေပါတယ်။
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="purpose-bottom reveal">
+
+                <p>
+                    သင်ယူထားတဲ့ အသိပညာတွေကို လက်တွေ့ဘဝမှာ အသုံးချနိုင်မှသာ
+                    ပညာသင်ယူခြင်းရဲ့ တန်ဖိုးကို ပိုမိုနားလည်လာနိုင်မှာ ဖြစ်ပါတယ်။
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- WHAT STUDENTS LEARN -->
+
+<section class="learning">
+
+    <div class="learning-heading reveal">
+
+        <div class="eyebrow">
+            ဓမ္မစကူးလ်တွင် သင်ယူရမည့် အကြောင်းအရာများ
+        </div>
+
+        <h2>
+            ဓမ္မစကူးလ်မှာ ဘာတွေ သင်ယူကြမလဲ။
+        </h2>
+
+        <p>
+            ဓမ္မစကူးလ်တွေမှာ ဗုဒ္ဓဘာသာရဲ့ အဆုံးအမတွေကို
+            နားလည်သဘောပေါက်စေဖို့နဲ့ ကောင်းမွန်တဲ့ အကျင့်တရားတွေကို
+            နေ့စဉ်ဘဝမှာ လက်တွေ့ကျင့်သုံးတတ်လာစေဖို့
+            သင်ခန်းစာအမျိုးမျိုး သင်ကြားပေးပါတယ်။
+        </p>
+
+    </div>
+
+    <div class="learning-layout">
+
+        <div class="reveal">
+
+            <img class="learning-image"
+                src="https://media.gettyimages.com/id/541633880/photo/yangon-burma-students-pray-at-the-beginning-of-their-class-session-at-one-of-the-dhamma.jpg?s=612x612&w=gi&k=20&c=a37XFKLOvR0gNyb0xKn3Q1zzed8keRGZaWOWuwyabZ4="
+                alt="တရားထိုင်ခြင်းနှင့် စိတ်တည်ငြိမ်မှု">
+
+        </div>
+
+        <div class="learning-list">
+
+            <div class="learning-item reveal">
+
+                <h3>ဗုဒ္ဓဘာသာအခြေခံတရားများ</h3>
+
+                <p>
+                    ဗုဒ္ဓမြတ်စွာဘုရားရဲ့ အဆုံးအမတွေနဲ့ ဗုဒ္ဓဘာသာဝင်တစ်ဦးအနေနဲ့
+                    သိရှိလိုက်နာသင့်တဲ့ အခြေခံတရားတွေကို လေ့လာကြပါတယ်။
+                </p>
+
+            </div>
+
+            <div class="learning-item reveal">
+
+                <h3>ကိုယ်ကျင့်တရားနှင့် စာရိတ္တ</h3>
+
+                <p>
+                    မေတ္တာထားတတ်ခြင်း၊ ရိုးသားခြင်း၊ ရက်ရောခြင်းနဲ့
+                    သူတစ်ပါးကို လေးစားတန်ဖိုးထားခြင်းတို့ရဲ့ အရေးပါပုံကို
+                    သင်ယူကြပါတယ်။
+                </p>
+
+            </div>
+
+            <div class="learning-item reveal">
+
+                <h3>တရားထိုင်ခြင်းနှင့် မိမိကိုယ်ကို ဆင်ခြင်ခြင်း</h3>
+
+                <p>
+                    စိတ်ကို တည်ငြိမ်အောင်ထားတတ်ဖို့၊ သတိနဲ့ နေထိုင်တတ်ဖို့နဲ့
+                    မိမိရဲ့ အတွေးအခေါ်၊ အပြုအမူတွေကို ပြန်လည်ဆင်ခြင်တတ်ဖို့
+                    လေ့ကျင့်ကြပါတယ်။
+                </p>
+
+            </div>
+
+            <div class="learning-item reveal">
+
+                <h3>ယဉ်ကျေးမှုနှင့် ရိုးရာဓလေ့များ</h3>
+
+                <p>
+                    ဗုဒ္ဓဘာသာဆိုင်ရာ ရိုးရာဓလေ့တွေ၊ ဘာသာရေးအခမ်းအနားတွေနဲ့
+                    ရပ်ရွာလူမှုလှုပ်ရှားမှုတွေမှာ ပါဝင်ခြင်းရဲ့ တန်ဖိုးကို
+                    သိရှိလေ့လာကြပါတယ်။
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- LEARNING PATHWAY -->
+
+<section class="pathway">
+
+    <div class="pathway-heading reveal">
+
+        <div class="eyebrow">
+            သင်ယူမှုမှ လက်တွေ့ဘဝသို့
+        </div>
+
+        <h2>
+            သင်ယူခဲ့သမျှကို နေ့စဉ်ဘဝမှာ အသုံးချခြင်း
+        </h2>
+
+        <p>
+            ဓမ္မပညာရေးဆိုတာ သင်ခန်းစာတွေကို မှတ်သားထားရုံနဲ့
+            မပြီးဆုံးပါဘူး။ သင်ယူခဲ့တဲ့ အဆုံးအမတွေကို မိမိရဲ့
+            နေ့စဉ်အပြုအမူတွေမှာ လက်တွေ့ကျင့်သုံးပြီး
+            ပိုမိုကောင်းမွန်တဲ့ လူတစ်ယောက်ဖြစ်လာဖို့
+            လမ်းညွှန်ပေးတာလည်း ဖြစ်ပါတယ်။
+        </p>
+
+    </div>
+
+    <div class="pathway-list">
+
+        <div class="pathway-item reveal">
+
+            <div class="pathway-number">၀၁</div>
+
+            <div>
+                <h3>နားလည်သဘောပေါက်ခြင်း</h3>
+
+                <p>
+                    ဗုဒ္ဓဘာသာဆိုင်ရာ အဆုံးအမတွေ၊ ဇာတ်တော်တွေနဲ့
+                    အခြေခံတရားတွေကို လေ့လာပြီး သူတို့ရဲ့ အဓိပ္ပာယ်နဲ့
+                    သွန်သင်ချက်တွေကို နားလည်လာကြပါတယ်။
+                </p>
+            </div>
+
+        </div>
+
+        <div class="pathway-item reveal">
+
+            <div class="pathway-number">၀၂</div>
+
+            <div>
+                <h3>ပြန်လည်ဆင်ခြင်ခြင်း</h3>
+
+                <p>
+                    သင်ယူခဲ့တဲ့ အဆုံးအမတွေကို မိမိတို့ရဲ့ နေ့စဉ်ဘဝနဲ့
+                    ဆက်စပ်စဉ်းစားကြပြီး ဘယ်လိုလက်တွေ့အသုံးချနိုင်မလဲဆိုတာ
+                    ပြန်လည်သုံးသပ်တတ်လာကြပါတယ်။
+                </p>
+            </div>
+
+        </div>
+
+        <div class="pathway-item reveal">
+
+            <div class="pathway-number">၀၃</div>
+
+            <div>
+                <h3>လက်တွေ့ကျင့်သုံးခြင်း</h3>
+
+                <p>
+                    ကြင်နာမှု၊ လေးစားမှု၊ ရက်ရောမှုနဲ့ သတိရှိစွာ နေထိုင်ခြင်းတို့ကို
+                    မိသားစုနဲ့ ပတ်ဝန်းကျင်မှာ နေ့စဉ်လက်တွေ့ကျင့်သုံးလာကြပါတယ်။
+                </p>
+            </div>
+
+        </div>
+
+        <div class="pathway-item reveal">
+
+            <div class="pathway-number">၀၄</div>
+
+            <div>
+                <h3>အများအကျိုးအတွက် ပူးပေါင်းဆောင်ရွက်ခြင်း</h3>
+
+                <p>
+                    အတူတကွ သင်ယူလှုပ်ရှားရင်း အချင်းချင်း ကူညီတတ်လာကြပြီး
+                    မိမိတို့ရဲ့ မိသားစုနဲ့ ရပ်ရွာအကျိုးအတွက်လည်း
+                    တက်တက်ကြွကြွ ပါဝင်ဆောင်ရွက်တတ်လာကြပါတယ်။
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CLOSING SECTION -->
+
+<section class="cta reveal">
+
+    <div class="eyebrow">
+        ဆက်လက်လေ့လာကြည့်ရှုရန်
+    </div>
+
+    <h2>
+        အသိပညာတစ်ခုစီမှာ တန်ဖိုးရှိပါတယ်။
+    </h2>
+
+    <p>
+        ဓမ္မစကူးလ်တွေမှာ ဘယ်လိုသင်ခန်းစာတွေ သင်ကြားပေးသလဲ၊
+        ဘယ်လိုလှုပ်ရှားမှုတွေ ပြုလုပ်ကြသလဲဆိုတာကို
+        ဆက်လက်လေ့လာကြည့်လိုက်ပါ။
+    </p>
+
+    <a href="activities.html">
+        သင်ခန်းစာများနှင့် လှုပ်ရှားမှုများကို ကြည့်ရှုရန်
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="row g-4">
+
+        <div class="col-lg-5">
+
+            <div class="footer-brand">
+                The Light of Dhamma
+            </div>
+
+            <p>
+                Exploring the value of Dhamma education, preserving cultural traditions,
+                and sharing the light of knowledge with future generations.
+            </p>
+
+        </div>
+
+
+        <div class="col-lg-3">
+
+            <h6>QUICK LINKS</h6>
+
+            <a href="index.html">Home</a>
+
+            <a href="about.html">About Dhamma Schools</a>
+
+            <a href="activities.html">Education & Activities</a>
+
+            <a href="involved.html">Get Involved</a>
+
+        </div>
+
+
+        <div class="col-lg-4">
+
+            <h6>OUR PURPOSE</h6>
+
+            <p>
+                To nurture knowledge, kindness, good values, and mindful living
+                through Dhamma education.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        © 2026 The Light of Dhamma. All rights reserved.
+
+    </div>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+    const revealElements = document.querySelectorAll(".reveal");
+
+    function revealOnScroll() {
+
+        revealElements.forEach(function(element) {
+
+            const windowHeight = window.innerHeight;
+            const elementTop = element.getBoundingClientRect().top;
+
+            if (elementTop < windowHeight - 100) {
+                element.classList.add("show");
+            }
+
+        });
+
+    }
+
+    window.addEventListener("scroll", revealOnScroll);
+
+    revealOnScroll();
+
+</script>
+
+</body>
+</html>
+
+
+
+

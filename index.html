@@ -1,0 +1,783 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Light of Dhamma | Dhamma Schools Myanmar</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #faf7ef;
+            color: #263b2c;
+        }
+
+        :root {
+            --green: #263f30;
+            --dark-green: #172d22;
+            --gold: #c5a15b;
+            --cream: #faf7ef;
+            --brown: #604b37;
+        }
+
+        .navbar {
+            padding: 20px 7%;
+            background: rgba(23, 45, 34, 0.96);
+            backdrop-filter: blur(12px);
+            transition: 0.3s;
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            color: hsl(42, 64%, 70%) !important;
+            letter-spacing: 1px;
+        }
+
+        .nav-link {
+            color: #f7f0df !important;
+            font-size: 13px;
+            margin-left: 24px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #d8b66e !important;
+        }
+
+        .hero {
+            min-height: 760px;
+            height: 100vh;
+            max-height: 950px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background:
+                linear-gradient(90deg, rgba(17, 31, 22, 0.88), rgba(17, 31, 22, 0.45), rgba(17, 31, 22, 0.12)),
+                linear-gradient(0deg, rgba(17, 31, 22, 0.55), transparent 55%),
+                url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSE7JeN4uz2i_d2y0d7_XH64RGlumrW8pjKzNNGhlX-8Qe_3EVAYEgXdyat&s=10') center/cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 120px 10% 100px;
+            color: white;
+            max-width: 950px;
+        }
+
+        .hero-small {
+            color: #e1c27f;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            font-size: 12px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(55px, 8vw, 105px);
+            line-height: 1.05;
+            font-weight: 500;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #e4c783;
+            font-style: italic;
+        }
+
+        .hero p {
+            max-width: 520px;
+            font-size: 15px;
+            line-height: 2;
+            color: #e6e2d8;
+            margin-bottom: 35px;
+        }
+
+        .main-btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #c5a15b;
+            color: #172d22;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .main-btn:hover {
+            background: #f0d79d;
+            color: #172d22;
+            transform: translateY(-4px);
+        }
+
+        .hero-label {
+            position: absolute;
+            right: 7%;
+            bottom: 65px;
+            color: #f0dfb9;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 17px;
+            writing-mode: vertical-rl;
+            letter-spacing: 3px;
+        }
+
+        .hero-decoration {
+            position: absolute;
+            right: 9%;
+            top: 25%;
+            width: 230px;
+            height: 230px;
+            border: 1px solid rgba(226, 193, 126, 0.35);
+            border-radius: 50%;
+            box-shadow: 0 0 0 18px rgba(226, 193, 126, 0.05),
+                        0 0 0 38px rgba(226, 193, 126, 0.04);
+        }
+
+        .intro {
+            padding: 125px 9%;
+            position: relative;
+        }
+
+        .section-label {
+            color: #ad8748;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 4px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 5vw, 58px);
+            line-height: 1.2;
+            color: var(--green);
+        }
+
+        .intro-image {
+            position: relative;
+            padding: 0 25px 25px 0;
+        }
+
+        .intro-image img {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+        }
+
+        .intro-image::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 75%;
+            height: 75%;
+            border-right: 2px solid var(--gold);
+            border-bottom: 2px solid var(--gold);
+            z-index: -1;
+        }
+
+        .intro-text {
+            font-size: 14px;
+            line-height: 2.1;
+            color: #716b5d;
+            margin-top: 25px;
+        }
+
+        .text-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: #98743d;
+            text-decoration: none;
+            border-bottom: 1px solid #98743d;
+            padding-bottom: 7px;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .quote-section {
+            background: var(--green);
+            color: white;
+            padding: 90px 10%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-mark {
+            font-family: 'Playfair Display', serif;
+            font-size: 100px;
+            color: #c5a15b;
+            line-height: 0.8;
+        }
+
+        .quote-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(27px, 4vw, 45px);
+            line-height: 1.5;
+            max-width: 850px;
+            margin: 25px auto;
+            font-weight: 400;
+        }
+
+        .quote-section p {
+            color: #d7cbb1;
+            letter-spacing: 2px;
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+
+        .values {
+            padding: 120px 9%;
+        }
+
+        .value-card {
+            padding: 45px 30px;
+            height: 100%;
+            border-top: 1px solid #c5a15b;
+            transition: 0.4s;
+        }
+
+        .value-card:hover {
+            background: #f0eadb;
+            transform: translateY(-8px);
+        }
+
+        .value-number {
+            color: #b08c4f;
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .value-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            margin-bottom: 18px;
+            color: var(--green);
+        }
+
+        .value-card p {
+            color: #777064;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .value-icon {
+            font-size: 32px;
+            color: #b08c4f;
+            margin-bottom: 20px;
+        }
+
+        .explore {
+            padding: 100px 9%;
+            background: #eee7d8;
+        }
+
+        .explore-image {
+            height: 360px;
+            overflow: hidden;
+        }
+
+        .explore-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.6s;
+        }
+
+        .explore-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .explore-card {
+            overflow: hidden;
+            background: var(--cream);
+        }
+
+        .explore-info {
+            padding: 25px;
+        }
+
+        .explore-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            color: var(--green);
+        }
+
+        .explore-info p {
+            color: #777064;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .closing {
+            min-height: 480px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 10%;
+            background:
+                linear-gradient(rgba(19, 43, 29, 0.88), rgba(19, 43, 29, 0.88)),
+                url('future.jpg') center/cover;
+            color: white;
+        }
+
+        .closing h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(38px, 6vw, 65px);
+            line-height: 1.3;
+            margin-bottom: 25px;
+        }
+
+        .closing h2 span {
+            color: #dfbd76;
+            font-style: italic;
+        }
+
+        .closing p {
+            color: #ddd4c2;
+            font-size: 14px;
+            line-height: 2;
+            max-width: 550px;
+            margin: 0 auto 30px;
+        }
+
+        footer {
+            background: #14271c;
+            padding: 55px 9% 25px;
+            color: #ddd3bd;
+        }
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            color: #dfbd76;
+        }
+
+        footer p {
+            color: #a9a18e;
+            font-size: 12px;
+            line-height: 2;
+        }
+
+        .footer-links a {
+            color: #d9cfbb;
+            text-decoration: none;
+            font-size: 12px;
+            display: block;
+            margin-bottom: 12px;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #dfbd76;
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.12);
+            padding-top: 20px;
+            margin-top: 35px;
+            text-align: center;
+            font-size: 11px;
+            color: #938c7b;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: 0.8s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 991px) {
+            .navbar {
+                padding: 15px 5%;
+            }
+
+            .nav-link {
+                margin: 8px 0;
+            }
+
+            .hero-content {
+                padding: 130px 8% 100px;
+            }
+
+            .hero-decoration {
+                right: -100px;
+            }
+
+            .hero-label {
+                display: none;
+            }
+
+            .intro {
+                padding: 85px 7%;
+            }
+
+            .intro-image img {
+                height: 350px;
+            }
+
+            .values {
+                padding: 85px 7%;
+            }
+
+            .explore {
+                padding: 85px 7%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                min-height: 680px;
+                height: 90vh;
+            }
+
+            .hero h1 {
+                font-size: 57px;
+            }
+
+            .hero p {
+                font-size: 13px;
+            }
+
+            .intro-image img {
+                height: 300px;
+            }
+
+            .quote-section {
+                padding: 75px 7%;
+            }
+
+            .value-card {
+                padding: 30px 15px;
+            }
+
+            .explore-image {
+                height: 260px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">The Light of Dhamma</a>
+
+        <button class="navbar-toggler" type="button" id="menuButton">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About Dhamma Schools</a></li>
+                <li class="nav-item"><a class="nav-link" href="activities.html">Education & Activities</a></li>
+                <li class="nav-item"><a class="nav-link" href="involved.html">Get Involved</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="hero-decoration"></div>
+
+    <div class="hero-content">
+        <div class="hero-small">A Journey of Wisdom & Compassion</div>
+
+        <h1>
+            Wisdom<br>
+            Begins With<br>
+            <span>A Single Step.</span>
+        </h1>
+
+        <p>
+            မြန်မာနိုင်ငံတစ်ဝှမ်းရှိ ဗုဒ္ဓဘာသာ ယဉ်ကျေးလိမ္မာသင်တန်းကျောင်းများကို ဖော်ထုတ်ပံ့ပိုးပေးခြင်းဖြင့် မျိုးဆက်သစ်လူငယ်များ၏ ရင်ထဲတွင် ဗုဒ္ဓ၏ အဆုံးအမများ၊ ကိုယ်ကျင့်တရားနှင့် မေတ္တာတရားများကို ပျိုးထောင်ပေးကြစို့။
+        </p>
+
+        <a href="#introduction" class="main-btn">DISCOVER DHAMMA SCHOOLS &nbsp; ↗</a>
+    </div>
+
+    <div class="hero-label">THE LIGHT OF DHAMMA · MYANMAR</div>
+</header>
+
+<section class="intro" id="introduction">
+    <div class="container-fluid">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6 reveal">
+                <div class="intro-image">
+                    <img src="0_1_1.jpg" alt="0_1">
+                </div>
+            </div>
+
+            <div class="col-lg-6 reveal">
+                <div class="section-label">01 — A Meaningful Education</div>
+
+                <h2 class="section-title">
+                    ဗုဒ္ဓဘာသာ ယဉ်ကျေးလိမ္မာကျောင်းများ
+
+
+တိုးတက်ပြန့်ပွားရေး။
+                </h2>
+
+                <p class="intro-text">
+                    မြန်မာနိုင်ငံ၏ ရပ်ရွာအသိုင်းအဝိုင်းတိုင်းတွင် ဗုဒ္ဓဘာသာ ယဉ်ကျေးလိမ္မာသင်တန်းကျောင်းများသည် 
+                    ကလေးငယ်များနှင့် လူငယ်များအတွက် အကျင့်စာရိတ္တကောင်းမွန်စေရန်၊ ယဉ်ကျေးလိမ္မာစေရန်နှင့် ဗုဒ္ဓ၏ 
+                    အဆုံးအမများကို လက်တွေ့ကျင့်သုံးတတ်စေရန် သင်ကြားပေးရာ ဗဟိုချက်မများ ဖြစ်ကြပါသည်။
+                    <br><br>
+                    မြန်မာနိုင်ငံတစ်ဝှမ်းရှိ ယဉ်ကျေးလိမ္မာကျောင်းများ၏ အခန်းကဏ္ဍကို ပိုမိုသိရှိစေရန် 
+                    နှင့် လူငယ်များ၏ အနာဂတ်ကို တရားဓမ္မဖြင့် 
+                    လမ်းပြပေးရန် ရည်ရွယ်ဖန်တီးထားခြင်း ဖြစ်ပါတယ်။
+                </p>
+
+                <a href="about.html" class="text-link">
+                    LEARN ABOUT DHAMMA SCHOOLS &nbsp; ↗
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="quote-section">
+    <div class="quote-mark">“</div>
+
+    <h2>
+      "ဗုဒ္ဓမြတ်စွာ သာသနာ၏ 
+      ရှေးခါဘိုးဘ လက်ထက်ကလျှင် ရသည့်တန်ဖိုး ထပ်မညှိုးဘို့ အားကြိုးမာန်တက် ငါဆောင်ရွက်သည်... ဆက်လက် တည်တံ့ပါစေသော်။"
+    </h2>
+
+    <p>— ကျေးဇူးတော်ရှင် မဟာဂန္ဓာရုံဆရာတော် အရှင်ဇနကာဘိဝံသ</p>
+</section>
+
+<section class="values">
+    <div class="container-fluid">
+
+        <div class="text-center mb-5 reveal">
+            <div class="section-label">02 — The Foundation</div>
+            <h2 class="section-title"> ကျွန်ုပ်တို့ကိုပုံသွင်းပေးသော တန်ဖိုးများ</h2>
+            <p class="intro-text mx-auto" style="max-width:550px;">
+               ယဉ်ကျေးလိမ္မာ သင်တန်းကျောင်းများမှတစ်ဆင့် လူငယ်လေးများ၏ စိတ်နှလုံးတွင်
+               မွန်မြတ်သည့် ဂုဏ်ရည်များကို ရှင်သန်ထွန်းကားစေရန် ကျွန်ုပ်တို့ အားပေးကူညီလျက် ရှိပါသည်။
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4 reveal">
+                <div class="value-card">
+                    <div class="value-number">01 / WISDOM</div>
+                    <div class="value-icon">🧠</div>
+                    <h3>ဉာဏ်ပညာ</h3>
+                    <p>
+                        ဗုဒ္ဓအဆုံးအမများကို လေ့လာဆည်းပူးခြင်းဖြင့် 
+                        အကောင်းအဆိုး၊ အအကြောင်းအကျိုးကို ခွဲခြားသိမြင်ပြီး မှန်ကန်စွာ တွေးခေါ်ဆုံးဖြတ်တတ်သည့် ဉာဏ်ပညာကို ဖွံ့ဖြိုးစေခြင်း။
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4 reveal">
+                <div class="value-card">
+                    <div class="value-number">02 / COMPASSION</div>
+                    <div class="value-icon">🤍</div>
+                    <h3>မေတ္တာနှင့် ကရုဏာ</h3>
+                    <p>
+                        မိဘ၊ ဆရာသမား၊ ပတ်ဝန်းကျင်နှင့် သက်ရှိဇီဝအားလုံးအပေါ် 
+                        လေးစားတန်ဖိုးထားတတ်ပြီး၊ မေတ္တာတရားဖြင့် ဖေးမဆက်ဆံတတ်သော ယဉ်ကျေးမှုတစ်ရပ်ကို တည်ဆောက်ခြင်း။
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4 reveal">
+                <div class="value-card">
+                    <div class="value-number">03 / MINDFULNESS</div>
+                    <div class="value-icon">🪷</div>
+                    <h3>သတိတရား</h3>
+                    <p>
+                        ကိုယ်၊ နှုတ်၊ စိတ် သုံးပါးကို ဆင်ခြင်ထိန်းသိမ်းနိုင်ရန်နှင့် နေ့စဉ်ဘဝ 
+                        လှုပ်ရှားမှုများကို သတိတရားဖြင့် ဖြတ်သန်းတတ်စေရန် လေ့ကျင့်ပေးခြင်း။
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="explore">
+    <div class="container-fluid">
+
+        <div class="row align-items-end mb-5 reveal">
+            <div class="col-lg-8">
+                <div class="section-label">03 — Explore The Journey</div>
+                <h2 class="section-title">ယဉ်ကျေးလိမ္မာ ပညာရေးအကြောင်း<br>ပိုမိုလေ့လာရန်</h2>
+            </div>
+            <div class="col-lg-4">
+                <p class="intro-text">
+                    မြန်မာနိုင်ငံတစ်ဝန်းရှိ ယဉ်ကျေးလိမ္မာသင်တန်းကျောင်းများ၏ 
+                    ဆောင်ရွက်ချက်များနှင့် ပူးပေါင်းပံ့ပိုးကူညီနိုင်မည့် လမ်းကြောင်းများကို 
+                    အသေးစိတ် ဆက်လက်လေ့လာနိုင်ပါသည်။
+                </p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4 reveal">
+                <div class="explore-card">
+                    <div class="explore-image">
+                        <img src="0_3_1.jpg" alt="0_3_1">
+                    </div>
+                    <div class="explore-info">
+                        <h3>Our Foundations</h3>
+                        <p>မြန်မာပြည်တွင်းရှိ ယဉ်ကျေးလိမ္မာသင်တန်းကျောင်းများ၏ တည်ထောင်ရခြင်း ရည်ရွယ်ချက်နှင့် အရေးပါပုံကို လေ့လာရန်။</p>
+                        <a href="about.html" class="text-link">EXPLORE ↗</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 reveal">
+                <div class="explore-card">
+                    <div class="explore-image">
+                        <img src="0_3_2.jpg" alt="0_2">
+                    </div>
+                    <div class="explore-info">
+                        <h3>Learning & Growth</h3>
+                        <p>ကလေးငယ်များအတွက် ယဉ်ကျေးလိမ္မာသင်ခန်းစာများနှင့် အလေ့အကျင့်ကောင်းများ ပျိုးထောင်ပေးမည့် လှုပ်ရှားမှုများကို လေ့လာရန်</p>
+                        <a href="activities.html" class="text-link">EXPLORE ↗</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 reveal">
+                <div class="explore-card">
+                    <div class="explore-image">
+                        <img src="0_3_3.jpg" alt="0_3">
+                    </div>
+                    <div class="explore-info">
+                        <h3>Be Part of It</h3>
+                        <p>မြန်မာနိုင်ငံရဲ့ ယဉ်ကျေးလိမ္မာပညာရေးအတွက် မိမိတို့ တတ်နိုင်တဲ့ဘက်ကနေ ဘယ်လိုမျိုး ပါဝင်နိုင်မလဲဆိုတာကို ကြည့်ရှုလေ့လာရန်</p>
+                        <a href="involved.html" class="text-link">EXPLORE ↗</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="closing">
+    <div class="reveal">
+        <div class="section-label">The Future Begins Today</div>
+
+        <h2>
+            တရားဓမ္မ ရောင်ခြည်ဖြင့်<br>
+            <span>မျိုးဆက်သစ်တို့ကို ပျိုးထောင်ကြစို့</span>
+        </h2>
+
+        <p>
+            သင်တန်းကျောင်းတစ်ကျောင်း ပေါ်ပေါက်လာတိုင်း၊ ကလေးငယ်တစ်ဦး ယဉ်ကျေးလိမ္မာလာတိုင်းဟာ မြန်မာနိုင်ငံရဲ့ အနာဂတ် 
+            သာယာဝပြောဖို့အတွက် ခိုင်မာတဲ့ 
+            အုတ်မြစ်တွေပဲ ဖြစ်ပါတယ်။ ဤမွန်မြတ်လှတဲ့ ပရဟိတခရီးစဉ်မှာ အတူတကွ လက်တွဲပါဝင်ဖို့ ဖိတ်ခေါ်အပ်ပါတယ်။
+        </p>
+
+        <a href="involved.html" class="main-btn">BE PART OF THE JOURNEY ↗</a>
+    </div>
+</section>
+
+<footer>
+    <div class="container-fluid">
+
+        <div class="row g-4">
+
+            <div class="col-lg-5">
+                <div class="footer-brand">The Light of Dhamma</div>
+                <p class="mt-3" style="max-width:350px;">
+                    Exploring the importance of Dhamma education
+                    in Myanmar and inspiring younger generations
+                    through wisdom, kindness and compassion.
+                </p>
+            </div>
+
+            <div class="col-lg-3 col-6 footer-links">
+                <h6 class="mb-4" style="color:#dfbd76;">EXPLORE</h6>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Dhamma Schools</a>
+                <a href="activities.html">Education & Activities</a>
+                <a href="involved.html">Get Involved</a>
+            </div>
+
+            <div class="col-lg-4 col-6">
+                <h6 class="mb-4" style="color:#dfbd76;">OUR MESSAGE</h6>
+                <p>
+                    Nurturing values.<br>
+                    Preserving traditions.<br>
+                    Inspiring generations.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 The Light of Dhamma. Made to promote Dhamma Education in Myanmar.
+        </div>
+
+    </div>
+</footer>
+
+<script>
+    const menuButton = document.getElementById("menuButton");
+    const navMenu = document.getElementById("navMenu");
+
+    menuButton.addEventListener("click", function() {
+        navMenu.classList.toggle("show");
+    });
+
+    const revealElements = document.querySelectorAll(".reveal");
+
+    function revealOnScroll() {
+        revealElements.forEach(function(element) {
+            const windowHeight = window.innerHeight;
+            const elementTop = element.getBoundingClientRect().top;
+
+            if (elementTop < windowHeight - 100) {
+                element.classList.add("show");
+            }
+        });
+    }
+
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+</script>
+
+</body>
+</html>
